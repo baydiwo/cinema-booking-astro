@@ -1,0 +1,17 @@
+---
+// src/pages/my-bookings.astro
+import MyBookingsIsland from "../islands/MyBookingsIsland.jsx"
+---
+
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>My Bookings</title>
+  </head>
+  <body class="p-6">
+    <div client:load>
+      <MyBookingsIsland />
+    </div>
+  </body>
+</html>

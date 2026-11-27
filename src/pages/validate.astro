@@ -1,0 +1,49 @@
+---
+// src/pages/validate.astro
+---
+
+<html>
+  <body class="p-6">
+    <h1 class="text-xl mb-4">Validator Gate</h1>
+    <div>
+      <input
+        id="bookingCode"
+        placeholder="Scan / paste booking code (UUID)"
+        class="border p-2 w-96"
+      />
+      <button id="btn" class="ml-2 px-4 py-2 bg-green-600 text-white rounded"
+        >Validate</button
+      >
+    </div>
+    <div id="result" class="mt-4"></div>
+
+    <script>
+      document.getElementById("btn").addEventListener("click", async () => {
+        const code = document.getElementById("bookingCode").value.trim()
+        if (!code) return alert("Masukkan booking code")
+        try {
+          const res = await fetch(
+            `${import.meta.env.PUBLIC_API_BASE || "http://localhost:3000"}/api/booking/validate`,
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ bookingCode: code }),
+            }
+          )
+          if (res.status === 200) {
+            document.getElementById("result").innerText =
+              "Ticket validated — OK"
+          } else if (res.status === 404) {
+            document.getElementById("result").innerText =
+              "Invalid or used ticket"
+          } else {
+            const txt = await res.text()
+            document.getElementById("result").innerText = "Response: " + txt
+          }
+        } catch (e) {
+          document.getElementById("result").innerText = "Error: " + e.message
+        }
+      })
+    </script>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+---
+// src/pages/booking/[id].astro
+import BookingIsland from "../../islands/BookingIsland.jsx"
+const { params } = Astro
+const studioId = params.id
+---
+
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Booking Studio {studioId}</title>
+  </head>
+  <body class="p-6">
+    <div client:load>
+      <BookingIsland studioId={studioId} />
+    </div>
+  </body>
+</html>

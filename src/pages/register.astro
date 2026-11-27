@@ -1,0 +1,17 @@
+---
+// src/pages/register.astro
+import RegisterIsland from "../islands/RegisterIsland.jsx"
+---
+
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Register</title>
+  </head>
+  <body class="p-6">
+    <div client:load>
+      <RegisterIsland />
+    </div>
+  </body>
+</html>
